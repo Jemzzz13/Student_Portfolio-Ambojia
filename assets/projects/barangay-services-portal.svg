@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300"><rect width="480" height="300" fill="#1a2340"/>
+<rect x="60" y="30" width="360" height="215" rx="10" fill="#10182B" stroke="#8b93b5" stroke-width="4"/><rect x="70" y="40" width="340" height="195" rx="4" fill="#f4f6fb"/>
+<rect x="70" y="40" width="340" height="26" fill="#3B3FDB"/><text x="240" y="58" text-anchor="middle" font-family="Arial" font-weight="700" font-size="12" fill="#fff">Munting Ilog Barangay Portal</text>
+<rect x="90" y="84" width="140" height="56" rx="8" fill="#fff" stroke="#dfe1fb"/><rect x="250" y="84" width="140" height="56" rx="8" fill="#fff" stroke="#dfe1fb"/>
+<circle cx="115" cy="112" r="12" fill="#dfe1fb"/><circle cx="275" cy="112" r="12" fill="#D4F36B"/>
+<text x="136" y="110" font-family="Arial" font-size="10" font-weight="700" fill="#10182B">Request Certificate</text><text x="296" y="110" font-family="Arial" font-size="10" font-weight="700" fill="#10182B">Track Status</text>
+<rect x="90" y="156" width="300" height="12" rx="4" fill="#dfe1fb"/><rect x="90" y="176" width="300" height="12" rx="4" fill="#eceef8"/><rect x="90" y="196" width="220" height="12" rx="4" fill="#eceef8"/>
+<path d="M20 252h440l-24 24H44z" fill="#8b93b5"/></svg>

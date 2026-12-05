@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f6fb">
+  <title>Study Buddy Planner | Sample Demo</title>
+  <style>
+    :root{font-family:Arial,Helvetica,sans-serif;color:#17213a;background:#f4f6fb;font-synthesis:none}
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh}
+    button,input{font:inherit}
+    .topbar{height:72px;background:#fff;border-bottom:1px solid #e5e8f1;display:flex;align-items:center;justify-content:space-between;padding:0 max(24px,calc((100vw - 980px)/2))}
+    .brand{display:flex;align-items:center;gap:11px;font-weight:700}
+    .brand__mark{display:grid;place-items:center;width:40px;height:40px;border-radius:13px;background:#3b3fdb;color:#fff}
+    .brand small{display:block;color:#69728a;font-size:.75rem;font-weight:400;margin-top:3px}
+    a{color:#3b3fdb;text-decoration:none;font-size:.9rem;font-weight:700}
+    main{width:min(980px,100% - 36px);margin:38px auto}
+    .heading{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;margin-bottom:22px}
+    h1{font-size:clamp(1.7rem,4vw,2.4rem);margin:0 0 7px}
+    .heading p{margin:0;color:#69728a}
+    .summary{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:20px}
+    .card{background:#fff;border:1px solid #e7eaf2;border-radius:15px;box-shadow:0 5px 18px rgba(16,24,43,.04)}
+    .summary-card{padding:17px}
+    .summary-card span{color:#69728a;font-size:.82rem}
+    .summary-card strong{display:block;font-size:1.65rem;margin-top:6px}
+    .planner{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(250px,.65fr);gap:18px;align-items:start}
+    .task-panel,.add-panel{padding:20px}
+    .panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}
+    .task-actions{display:flex;align-items:center;gap:8px}
+    h2{font-size:1.05rem;margin:0}
+    .filters{display:flex;gap:6px;overflow:auto}
+    .filter{border:0;border-radius:8px;padding:8px 10px;background:transparent;color:#69728a;white-space:nowrap;cursor:pointer;font-size:.82rem}
+    .filter[aria-pressed="true"],.filter:hover{background:#eff0ff;color:#3b3fdb}
+    .task-list{display:grid;gap:9px}
+    .task{display:flex;align-items:center;gap:12px;border:1px solid #edf0f6;border-radius:11px;padding:13px}
+    .task input{width:18px;height:18px;accent-color:#3b3fdb;flex:none}
+    .task__body{flex:1;min-width:0}
+    .task__title{font-weight:700;overflow-wrap:anywhere}
+    .task__meta{display:block;color:#78819a;font-size:.78rem;margin-top:5px}
+    .task.is-complete .task__title{text-decoration:line-through;color:#8991a5}
+    .priority{border-radius:99px;background:#fff0eb;color:#ad4b2d;padding:5px 8px;font-size:.7rem;font-weight:700;white-space:nowrap}
+    .priority--normal{background:#eff0ff;color:#484dcc}
+    .task__complete{border:1px solid #dce1ec;border-radius:8px;background:#fff;color:#3b3fdb;padding:7px 9px;font-size:.75rem;font-weight:700;white-space:nowrap;cursor:pointer}
+    .task__complete:hover{background:#eff0ff}
+    .task__complete:disabled{border-color:#ccebd9;background:#e4f7ed;color:#17633d;cursor:default}
+    .delete-completed{border:1px solid #f0c7c7;border-radius:8px;background:#fff;color:#a33b3b;padding:8px 10px;font-size:.78rem;font-weight:700;white-space:nowrap;cursor:pointer}
+    .delete-completed:hover:not(:disabled){background:#fff0f0}
+    .delete-completed:disabled{opacity:.55;cursor:not-allowed}
+    .empty{color:#69728a;padding:22px;text-align:center}
+    .add-panel p{color:#69728a;font-size:.86rem;line-height:1.5;margin:8px 0 16px}
+    form{display:grid;gap:12px}
+    label{display:grid;gap:7px;font-size:.83rem;font-weight:700}
+    input[type="text"],input[type="date"]{width:100%;padding:11px;border:1px solid #dce1ec;border-radius:9px;background:#fff;color:#17213a}
+    .primary{border:0;border-radius:9px;padding:12px;background:#3b3fdb;color:#fff;font-weight:700;cursor:pointer}
+    .primary:hover{background:#2c30b8}
+    :focus-visible{outline:3px solid #b9bcff;outline-offset:2px}
+    @media(max-width:700px){.topbar{padding:0 16px}.heading{display:block}.planner{grid-template-columns:1fr}}
+    @media(max-width:460px){main{margin:24px auto}.summary{gap:7px}.summary-card{padding:12px}.summary-card span{font-size:.73rem}.summary-card strong{font-size:1.35rem}.task-panel,.add-panel{padding:15px}.panel-head{align-items:flex-start;flex-direction:column}.task-actions{width:100%;justify-content:space-between}}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand__mark" aria-hidden="true">✓</span><span>Study Buddy Planner<small>Plan a little. Achieve a lot.</small></span></div>
+    <a href="../../#projects">← Back to portfolio</a>
+  </header>
+  <main>
+    <div class="heading">
+      <div><h1>My study planner</h1><p>Keep track of assignments and make time to study.</p></div>
+    </div>
+    <section class="summary" aria-label="Task summary">
+      <article class="card summary-card"><span>All tasks</span><strong id="allCount">3</strong></article>
+      <article class="card summary-card"><span>To do</span><strong id="todoCount">2</strong></article>
+      <article class="card summary-card"><span>Completed</span><strong id="doneCount">1</strong></article>
+    </section>
+    <div class="planner">
+      <section class="card task-panel">
+        <div class="panel-head">
+          <h2>Study tasks</h2>
+          <div class="task-actions">
+            <div class="filters" aria-label="Filter tasks">
+              <button class="filter" type="button" data-filter="all" aria-pressed="true">All</button>
+              <button class="filter" type="button" data-filter="todo" aria-pressed="false">To do</button>
+              <button class="filter" type="button" data-filter="done" aria-pressed="false">Completed</button>
+            </div>
+            <button id="deleteCompleted" class="delete-completed" type="button" disabled>Delete completed</button>
+          </div>
+        </div>
+        <div id="taskList" class="task-list" aria-live="polite"></div>
+      </section>
+      <aside class="card add-panel">
+        <h2>Add a task</h2>
+        <p>Break a big assignment into a small next step and add it to your plan.</p>
+        <form id="taskForm">
+          <label for="taskTitle">Task name<input id="taskTitle" name="title" type="text" placeholder="e.g. Review chapter 3" required maxlength="100"></label>
+          <label for="taskDate">Due date<input id="taskDate" name="date" type="date" required></label>
+          <button class="primary" type="submit">Add to planner</button>
+        </form>
+      </aside>
+    </div>
+  </main>
+  <script>
+    (() => {
+      const tasks = [
+        { id: 1, title: "Review database normalization", date: "Today", done: false, priority: "Important" },
+        { id: 2, title: "Finish interface design notes", date: "Tomorrow", done: false, priority: "Normal" },
+        { id: 3, title: "Read software engineering chapter", date: "Completed", done: true, priority: "Normal" }
+      ];
+      const taskList = document.getElementById("taskList");
+      const filters = [...document.querySelectorAll(".filter")];
+      const deleteCompletedButton = document.getElementById("deleteCompleted");
+      let activeFilter = "all";
+      let nextId = 4;
+
+      function renderTasks() {
+        const visibleTasks = tasks.filter(task =>
+          activeFilter === "all" ||
+          (activeFilter === "todo" && !task.done) ||
+          (activeFilter === "done" && task.done)
+        );
+        taskList.replaceChildren();
+        if (!visibleTasks.length) {
+          const empty = document.createElement("p");
+          empty.className = "empty";
+          empty.textContent = "Nothing in this list yet.";
+          taskList.append(empty);
+        }
+        visibleTasks.forEach(task => {
+          const row = document.createElement("div");
+          row.className = `task${task.done ? " is-complete" : ""}`;
+          const checkbox = document.createElement("input");
+          checkbox.type = "checkbox";
+          checkbox.checked = task.done;
+          checkbox.setAttribute("aria-label", `Mark ${task.title} ${task.done ? "to do" : "complete"}`);
+          checkbox.addEventListener("change", () => {
+            task.done = checkbox.checked;
+            renderTasks();
+          });
+          const body = document.createElement("span");
+          body.className = "task__body";
+          const title = document.createElement("span");
+          title.className = "task__title";
+          title.textContent = task.title;
+          const meta = document.createElement("small");
+          meta.className = "task__meta";
+          meta.textContent = `Due: ${task.date}`;
+          body.append(title, meta);
+          const priority = document.createElement("span");
+          priority.className = `priority${task.priority === "Normal" ? " priority--normal" : ""}`;
+          priority.textContent = task.priority;
+          const completeButton = document.createElement("button");
+          completeButton.className = "task__complete";
+          completeButton.type = "button";
+          completeButton.textContent = task.done ? "Completed ✓" : "Mark complete";
+          completeButton.disabled = task.done;
+          completeButton.setAttribute("aria-label", task.done ? `${task.title} completed` : `Mark ${task.title} complete`);
+          completeButton.addEventListener("click", () => {
+            task.done = true;
+            renderTasks();
+          });
+          row.append(checkbox, body, priority, completeButton);
+          taskList.append(row);
+        });
+        document.getElementById("allCount").textContent = String(tasks.length);
+        document.getElementById("todoCount").textContent = String(tasks.filter(task => !task.done).length);
+        document.getElementById("doneCount").textContent = String(tasks.filter(task => task.done).length);
+        deleteCompletedButton.disabled = !tasks.some(task => task.done);
+      }
+
+      filters.forEach(button => button.addEventListener("click", () => {
+        activeFilter = button.dataset.filter;
+        filters.forEach(filter => filter.setAttribute("aria-pressed", String(filter === button)));
+        renderTasks();
+      }));
+      deleteCompletedButton.addEventListener("click", () => {
+        const completedCount = tasks.filter(task => task.done).length;
+        if (!completedCount || !window.confirm(`Delete ${completedCount} completed task${completedCount === 1 ? "" : "s"}? This cannot be undone.`)) return;
+        tasks.splice(0, tasks.length, ...tasks.filter(task => !task.done));
+        renderTasks();
+      });
+      document.getElementById("taskForm").addEventListener("submit", event => {
+        event.preventDefault();
+        const formData = new FormData(event.currentTarget);
+        const date = new Date(`${formData.get("date")}T00:00:00`);
+        tasks.push({
+          id: nextId++,
+          title: String(formData.get("title")).trim(),
+          date: date.toLocaleDateString(undefined, { month: "short", day: "numeric" }),
+          done: false,
+          priority: "Normal"
+        });
+        event.currentTarget.reset();
+        activeFilter = "all";
+        filters.forEach(filter => filter.setAttribute("aria-pressed", String(filter.dataset.filter === "all")));
+        renderTasks();
+      });
+      renderTasks();
+    })();
+  </script>
+</body>
+</html>

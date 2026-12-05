@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f6fb">
+  <title>Campus Event Finder | Sample Demo</title>
+  <style>
+    :root{font-family:Arial,Helvetica,sans-serif;color:#17213a;background:#f4f6fb;font-synthesis:none}
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh}
+    button,input{font:inherit}
+    .topbar{height:72px;background:#fff;border-bottom:1px solid #e5e8f1;display:flex;align-items:center;justify-content:space-between;padding:0 max(24px,calc((100vw - 1060px)/2))}
+    .brand{display:flex;align-items:center;gap:11px;font-weight:700}
+    .brand__mark{display:grid;place-items:center;width:40px;height:40px;border-radius:13px;background:#3b3fdb;color:#fff}
+    .brand small{display:block;color:#69728a;font-size:.75rem;font-weight:400;margin-top:3px}
+    a{color:#3b3fdb;text-decoration:none;font-size:.9rem;font-weight:700}
+    main{width:min(1060px,100% - 36px);margin:42px auto}
+    .eyebrow{color:#3b3fdb;font-size:.75rem;font-weight:700;letter-spacing:.11em;text-transform:uppercase}
+    h1{font-size:clamp(2rem,5vw,3rem);margin:10px 0}
+    .intro{color:#69728a;margin:0 0 25px;line-height:1.55}
+    .controls{display:flex;gap:14px;align-items:center;justify-content:space-between;margin-bottom:16px}
+    .search{width:min(330px,100%);padding:12px 14px;border:1px solid #dce1ec;border-radius:10px;background:#fff}
+    .filters{display:flex;gap:8px;overflow:auto;padding:3px}
+    .filter{border:1px solid #dce1ec;border-radius:99px;background:#fff;color:#59627a;padding:9px 13px;white-space:nowrap;cursor:pointer}
+    .filter:hover,.filter[aria-pressed="true"]{border-color:#3b3fdb;background:#3b3fdb;color:#fff}
+    .event-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+    .event{background:#fff;border:1px solid #e7eaf2;border-radius:16px;padding:20px;box-shadow:0 5px 18px rgba(16,24,43,.04)}
+    .event__meta{display:flex;justify-content:space-between;align-items:center;gap:10px}
+    .category{color:#3b3fdb;background:#eff0ff;border-radius:99px;padding:6px 10px;font-size:.73rem;font-weight:700}
+    .date{color:#69728a;font-size:.8rem}
+    h2{font-size:1.2rem;margin:16px 0 6px}
+    .event p{color:#69728a;line-height:1.5;margin:0 0 16px}
+    .place{font-size:.84rem;color:#59627a;margin-bottom:16px}
+    .rsvp{width:100%;border:0;border-radius:9px;padding:11px;background:#3b3fdb;color:#fff;font-weight:700;cursor:pointer}
+    .rsvp:hover{background:#2c30b8}
+    .rsvp[aria-pressed="true"]{background:#e4f7ed;color:#17633d}
+    .empty{grid-column:1/-1;background:#fff;padding:28px;border-radius:14px;text-align:center;color:#69728a}
+    .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+    :focus-visible{outline:3px solid #b9bcff;outline-offset:2px}
+    footer{text-align:center;color:#8189a0;font-size:.78rem;padding:0 16px 26px}
+    @media(max-width:680px){
+      .topbar{padding:0 16px}
+      main{margin:28px auto}
+      .controls{align-items:stretch;flex-direction:column}
+      .search{width:100%}
+      .event-grid{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand__mark" aria-hidden="true">⌖</span><span>Campus Event Finder<small>Find your next campus moment</small></span></div>
+    <a href="../../#projects">← Back to portfolio</a>
+  </header>
+  <main>
+    <span class="eyebrow">FEU Cavite · Campus life</span>
+    <h1>Discover campus events</h1>
+    <p class="intro">Explore sample academic, career, and student-life activities inspired by the FEU Cavite community.</p>
+    <div class="controls">
+      <label class="sr-only" for="search">Search events</label>
+      <input class="search" id="search" type="search" placeholder="Search events...">
+      <div class="filters" aria-label="Filter events">
+        <button class="filter" type="button" data-category="All" aria-pressed="true">All events</button>
+        <button class="filter" type="button" data-category="Academic" aria-pressed="false">Academic</button>
+        <button class="filter" type="button" data-category="Career" aria-pressed="false">Career</button>
+        <button class="filter" type="button" data-category="Clubs" aria-pressed="false">Clubs</button>
+      </div>
+    </div>
+    <section class="event-grid" id="events" aria-live="polite"></section>
+  </main>
+  <footer>Campus Event Finder · Proposed mobile app concept · Fictional FEU Cavite sample events</footer>
+  <script>
+    (() => {
+      const events = [
+        { id: 1, title: "FEU Cavite IT Week: Design Thinking Workshop", category: "Academic", date: "Dec 5 · 10:00 AM", place: "FEU Cavite Campus", description: "Join fellow Tamaraws to turn everyday challenges into thoughtful design solutions." },
+        { id: 2, title: "FEU Cavite Career Readiness Day", category: "Career", date: "Dec 8 · 1:00 PM", place: "FEU Cavite Campus", description: "Build interview confidence and explore career paths in information technology." },
+        { id: 3, title: "FEU Cavite Student Organization Fair", category: "Clubs", date: "Dec 10 · 9:00 AM", place: "FEU Cavite Campus", description: "Meet student organizations, discover campus communities, and find your people." },
+        { id: 4, title: "FEU Cavite IT Research Showcase", category: "Academic", date: "Dec 12 · 2:00 PM", place: "FEU Cavite Campus", description: "Explore sample student research and capstone ideas from the Tamaraw community." }
+      ];
+      const eventsElement = document.getElementById("events");
+      const searchElement = document.getElementById("search");
+      const filterButtons = [...document.querySelectorAll(".filter")];
+      const rsvps = new Set();
+      let activeCategory = "All";
+
+      function renderEvents() {
+        const query = searchElement.value.trim().toLowerCase();
+        const visibleEvents = events.filter(event =>
+          (activeCategory === "All" || event.category === activeCategory) &&
+          `${event.title} ${event.category} ${event.place}`.toLowerCase().includes(query)
+        );
+        eventsElement.replaceChildren();
+        if (!visibleEvents.length) {
+          const empty = document.createElement("p");
+          empty.className = "empty";
+          empty.textContent = "No events match your search. Try another keyword or category.";
+          eventsElement.append(empty);
+          return;
+        }
+
+        visibleEvents.forEach(event => {
+          const card = document.createElement("article");
+          card.className = "event";
+          const meta = document.createElement("div");
+          meta.className = "event__meta";
+          const category = document.createElement("span");
+          category.className = "category";
+          category.textContent = event.category;
+          const date = document.createElement("span");
+          date.className = "date";
+          date.textContent = event.date;
+          meta.append(category, date);
+          const title = document.createElement("h2");
+          title.textContent = event.title;
+          const description = document.createElement("p");
+          description.textContent = event.description;
+          const place = document.createElement("div");
+          place.className = "place";
+          place.textContent = `⌖  ${event.place}`;
+          const button = document.createElement("button");
+          button.className = "rsvp";
+          button.type = "button";
+          button.setAttribute("aria-pressed", String(rsvps.has(event.id)));
+          button.textContent = rsvps.has(event.id) ? "You're interested ✓" : "I'm interested";
+          button.addEventListener("click", () => {
+            if (rsvps.has(event.id)) rsvps.delete(event.id);
+            else rsvps.add(event.id);
+            renderEvents();
+          });
+          card.append(meta, title, description, place, button);
+          eventsElement.append(card);
+        });
+      }
+
+      filterButtons.forEach(button => button.addEventListener("click", () => {
+        activeCategory = button.dataset.category;
+        filterButtons.forEach(item => item.setAttribute("aria-pressed", String(item === button)));
+        renderEvents();
+      }));
+      searchElement.addEventListener("input", renderEvents);
+      renderEvents();
+    })();
+  </script>
+</body>
+</html>

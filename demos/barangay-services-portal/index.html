@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f6fb">
+  <title>Munting Ilog Barangay Portal | Sample Demo</title>
+  <style>
+    :root{font-family:Arial,Helvetica,sans-serif;color:#17213a;background:#f4f6fb;font-synthesis:none}
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh}
+    button,input,select,textarea{font:inherit}
+    button,a{-webkit-tap-highlight-color:transparent}
+    a{color:inherit}
+    .topbar{height:72px;background:#fff;border-bottom:1px solid #e5e8f1;display:flex;align-items:center;justify-content:space-between;padding:0 max(24px,calc((100vw - 1180px)/2))}
+    .brand{display:flex;align-items:center;gap:12px;font-weight:700}
+    .brand__mark{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;color:#fff;background:#3b3fdb;font-size:1.2rem}
+    .brand small{display:block;color:#69728a;font-size:.75rem;font-weight:400;margin-top:3px}
+    .topbar a{color:#3b3fdb;font-size:.9rem;font-weight:700;text-decoration:none}
+    .layout{width:min(1180px,100% - 40px);margin:32px auto;display:grid;grid-template-columns:230px minmax(0,1fr);gap:26px}
+    .sidebar,.card{background:#fff;border:1px solid #e7eaf2;border-radius:16px;box-shadow:0 6px 22px rgba(16,24,43,.045)}
+    .sidebar{align-self:start;padding:16px}
+    .side-label{margin:5px 10px 12px;color:#78819a;font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+    .nav-button{width:100%;display:flex;align-items:center;gap:11px;border:0;border-radius:10px;padding:12px;background:transparent;color:#4b5470;text-align:left;cursor:pointer;font-weight:600}
+    .nav-button:hover,.nav-button[aria-current="page"]{background:#eff0ff;color:#3b3fdb}
+    .nav-button span{width:22px;text-align:center}
+    main{min-width:0}
+    .welcome{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;margin:2px 0 22px}
+    h1{font-size:clamp(1.45rem,3vw,2rem);margin:0 0 6px}
+    h2{font-size:1.1rem;margin:0}
+    h3{font-size:1rem;margin:0}
+    p{line-height:1.55}
+    .welcome p{color:#69728a;margin:0}
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:20px}
+    .stat{padding:18px}
+    .stat span{color:#69728a;font-size:.84rem}
+    .stat strong{display:block;font-size:1.75rem;margin-top:7px}
+    .stat__icon{float:right;display:grid;place-items:center;width:35px;height:35px;border-radius:10px;background:#eff0ff;color:#3b3fdb}
+    .panel{padding:20px;margin-bottom:18px}
+    .panel__head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+    .text-button{border:0;background:none;color:#3b3fdb;font-size:.87rem;font-weight:700;cursor:pointer}
+    .request-list{display:grid;gap:10px}
+    .request-row{display:flex;align-items:center;justify-content:space-between;gap:16px;border:1px solid #edf0f6;border-radius:12px;padding:13px 15px}
+    .request-row__name{font-weight:700}
+    .request-row small{display:block;color:#78819a;margin-top:5px}
+    .status{display:inline-flex;align-items:center;gap:6px;border-radius:99px;background:#fff4d8;color:#8a5a00;padding:6px 10px;font-size:.76rem;font-weight:700;white-space:nowrap}
+    .status::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+    .status--ready{background:#e4f7ed;color:#197245}
+    .empty{color:#69728a;padding:20px;text-align:center}
+    label{font-size:.84rem;font-weight:700}
+    .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    .field{display:grid;gap:7px}
+    .field--full{grid-column:1/-1}
+    input,select,textarea{width:100%;padding:11px 12px;border:1px solid #dce1ec;border-radius:9px;background:#fff;color:#17213a}
+    textarea{min-height:94px;resize:vertical}
+    input:focus,select:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:3px solid #b9bcff;outline-offset:2px}
+    .primary{border:0;border-radius:9px;padding:12px 17px;background:#3b3fdb;color:#fff;font-weight:700;cursor:pointer}
+    .primary:hover{background:#2c30b8}
+    .notice{margin:14px 0 0;padding:12px;border-radius:9px;background:#e4f7ed;color:#17633d;font-size:.9rem}
+    .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+    .track-form{display:flex;gap:10px}
+    .track-form input{flex:1}
+    .track-result{margin-top:18px}
+    .track-result:empty{display:none}
+    .progress{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0 6px}
+    .step{border-top:4px solid #dfe3ed;padding-top:9px;color:#7a8399;font-size:.78rem}
+    .step.is-done{border-color:#45a878;color:#17633d;font-weight:700}
+    [hidden]{display:none!important}
+    footer{text-align:center;color:#8189a0;font-size:.78rem;padding:8px 20px 26px}
+    @media(max-width:760px){
+      .topbar{padding:0 18px}
+      .layout{width:min(100% - 28px,620px);grid-template-columns:1fr;margin:18px auto}
+      .sidebar{display:flex;overflow:auto;gap:4px;padding:8px}
+      .side-label{display:none}
+      .nav-button{justify-content:center;white-space:nowrap;width:auto;padding:10px}
+      .nav-button span{display:none}
+      .stats{gap:8px}
+      .stat{padding:14px}
+      .stat strong{font-size:1.4rem}
+    }
+    @media(max-width:480px){
+      .brand{font-size:.9rem}
+      .brand small{font-size:.68rem}
+      .brand__mark{width:36px;height:36px}
+      .topbar>a{font-size:.8rem}
+      .welcome{display:block}
+      .stats{grid-template-columns:1fr}
+      .stat{display:flex;justify-content:space-between;align-items:center}
+      .stat strong{margin:0}
+      .track-form{flex-direction:column}
+      .form-grid{grid-template-columns:1fr}
+      .field--full{grid-column:auto}
+      .request-row{align-items:flex-start}
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand__mark" aria-hidden="true">B</span>
+      <span>Munting Ilog Barangay Portal<small>Resident dashboard</small></span>
+    </div>
+    <a href="../../#projects">← Back to portfolio</a>
+  </header>
+
+  <div class="layout">
+    <nav class="sidebar" aria-label="Portal sections">
+      <p class="side-label">Main menu</p>
+      <button class="nav-button" type="button" data-view="overview" aria-current="page"><span>▦</span> Overview</button>
+      <button class="nav-button" type="button" data-view="request"><span>＋</span> Add Request</button>
+      <button class="nav-button" type="button" data-view="track"><span>⌕</span> Track a request</button>
+    </nav>
+
+    <main>
+      <section id="overview" class="view">
+        <div class="welcome">
+          <div><h1>Good day, resident!</h1><p>View barangay document requests and check their status online.</p></div>
+          <button class="primary" type="button" data-go="request">Add Request</button>
+        </div>
+        <p id="requestNotice" class="notice" role="status" hidden></p>
+        <div class="stats">
+          <article class="card stat"><span>Pending requests</span><strong id="pendingCount">2</strong><span class="stat__icon" aria-hidden="true">◷</span></article>
+          <article class="card stat"><span>Ready for pickup</span><strong>1</strong><span class="stat__icon" aria-hidden="true">✓</span></article>
+          <article class="card stat"><span>Available services</span><strong>4</strong><span class="stat__icon" aria-hidden="true">▤</span></article>
+        </div>
+        <section class="card panel">
+          <div class="panel__head"><h2>Recent requests</h2><button class="text-button" type="button" data-go="track">Track a request →</button></div>
+          <div id="requestList" class="request-list">
+            <div class="request-row"><div><span class="request-row__name">Barangay Clearance</span><small>BRGY-2026-014 · Submitted Nov 28, 2026</small></div><span class="status">Processing</span></div>
+            <div class="request-row"><div><span class="request-row__name">Certificate of Residency</span><small>BRGY-2026-008 · Submitted Nov 20, 2026</small></div><span class="status status--ready">Ready for pickup</span></div>
+          </div>
+        </section>
+      </section>
+
+      <section id="request" class="view" hidden>
+        <div class="welcome"><div><h1>Add Request</h1><p>Enter the details to create a sample barangay request.</p></div></div>
+        <section class="card panel">
+          <form id="requestForm">
+            <div class="form-grid">
+              <div class="field"><label for="residentName">Full name</label><input id="residentName" name="name" autocomplete="name" required></div>
+              <div class="field"><label for="residentAddress">House / street / purok</label><input id="residentAddress" name="address" required></div>
+              <div class="field field--full"><label for="certificate">Certificate type</label>
+                <select id="certificate" name="certificate" required>
+                  <option value="">Choose a certificate</option>
+                  <option>Barangay Clearance</option>
+                  <option>Certificate of Residency</option>
+                  <option>Certificate of Indigency</option>
+                  <option>Business Clearance</option>
+                </select>
+              </div>
+              <div class="field field--full"><label for="purpose">Purpose of request</label><textarea id="purpose" name="purpose" required></textarea></div>
+              <div class="field field--full"><button class="primary" type="submit">Add Request</button></div>
+            </div>
+          </form>
+        </section>
+      </section>
+
+      <section id="track" class="view" hidden>
+        <div class="welcome"><div><h1>Track a request</h1><p>Enter a reference number to check its status.</p></div></div>
+        <section class="card panel">
+          <form id="trackForm" class="track-form">
+            <label class="sr-only" for="reference">Reference number</label>
+            <input id="reference" name="reference" placeholder="Example: BRGY-2026-014" required>
+            <button class="primary" type="submit">Check status</button>
+          </form>
+          <div id="trackResult" class="track-result" aria-live="polite"></div>
+        </section>
+      </section>
+    </main>
+  </div>
+  <footer>Munting Ilog Barangay Portal · Academic project sample</footer>
+
+  <script>
+    (() => {
+      const buttons = [...document.querySelectorAll("[data-view]")];
+      const views = [...document.querySelectorAll(".view")];
+      const trackResult = document.getElementById("trackResult");
+      const requestForm = document.getElementById("requestForm");
+      const requestNotice = document.getElementById("requestNotice");
+      const requestList = document.getElementById("requestList");
+      const pendingCount = document.getElementById("pendingCount");
+      const createdRequests = [];
+
+      function showView(name) {
+        views.forEach(view => { view.hidden = view.id !== name; });
+        buttons.forEach(button => {
+          if (button.dataset.view === name) button.setAttribute("aria-current", "page");
+          else button.removeAttribute("aria-current");
+        });
+        const heading = document.querySelector(`#${name} h1`);
+        heading.setAttribute("tabindex", "-1");
+        heading.focus();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      buttons.forEach(button => button.addEventListener("click", () => showView(button.dataset.view)));
+      document.querySelectorAll("[data-go]").forEach(button => button.addEventListener("click", () => showView(button.dataset.go)));
+
+      requestForm.addEventListener("submit", event => {
+        event.preventDefault();
+        const formData = new FormData(requestForm);
+        const request = {
+          id: `BRGY-2026-${String(Date.now()).slice(-6)}`,
+          certificate: formData.get("certificate"),
+          status: "Submitted",
+          stage: 1
+        };
+        createdRequests.push(request);
+
+        const row = document.createElement("div");
+        row.className = "request-row";
+        const details = document.createElement("div");
+        const certificate = document.createElement("span");
+        certificate.className = "request-row__name";
+        certificate.textContent = request.certificate;
+        const reference = document.createElement("small");
+        reference.textContent = `${request.id} · Submitted ${new Date().toLocaleDateString()}`;
+        details.append(certificate, reference);
+        const status = document.createElement("span");
+        status.className = "status";
+        status.textContent = request.status;
+        row.append(details, status);
+        requestList.prepend(row);
+        pendingCount.textContent = String(Number(pendingCount.textContent) + 1);
+        requestNotice.textContent = `Request added. Your reference number is ${request.id}. Use it in Track a request to check its status.`;
+        requestNotice.hidden = false;
+        document.getElementById("reference").value = request.id;
+        requestForm.reset();
+        showView("overview");
+      });
+
+      document.getElementById("trackForm").addEventListener("submit", event => {
+        event.preventDefault();
+        const reference = document.getElementById("reference").value.trim().toUpperCase();
+        let request = createdRequests.find(item => item.id === reference);
+        if (!request && reference === "BRGY-2026-014") {
+          request = { certificate: "Barangay Clearance", status: "Processing", stage: 2 };
+        } else if (!request && reference === "BRGY-2026-008") {
+          request = { certificate: "Certificate of Residency", status: "Ready for pickup", stage: 3 };
+        }
+
+        if (!request) {
+          trackResult.innerHTML = '<p class="notice" role="status">No sample request found for that reference number. Try BRGY-2026-014 or BRGY-2026-008.</p>';
+          return;
+        }
+
+        const ready = request.stage === 3;
+        trackResult.innerHTML = `
+          <div class="request-row">
+            <div><span class="request-row__name">${request.certificate}</span><small>${reference}</small></div>
+            <span class="status ${ready ? "status--ready" : ""}">${request.status}</span>
+          </div>
+          <div class="progress" aria-label="Request progress">
+            <span class="step is-done">Submitted</span>
+            <span class="step ${request.stage >= 2 ? "is-done" : ""}">Processing</span>
+            <span class="step ${ready ? "is-done" : ""}">Ready for pickup</span>
+          </div>`;
+      });
+    })();
+  </script>
+</body>
+</html>

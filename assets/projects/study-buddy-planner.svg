@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300"><rect width="480" height="300" fill="#10182B"/>
+<rect x="50" y="34" width="380" height="232" rx="10" fill="#fff"/><rect x="50" y="34" width="70" height="232" rx="10" fill="#27406b"/>
+<g fill="#8fa6d4"><rect x="62" y="70" width="46" height="8" rx="4"/><rect x="62" y="92" width="46" height="8" rx="4"/><rect x="62" y="114" width="46" height="8" rx="4"/><rect x="62" y="136" width="46" height="8" rx="4"/></g>
+<text x="140" y="64" font-family="Arial" font-weight="700" font-size="15" fill="#10182B">Study Buddy Planner</text>
+<text x="140" y="92" font-family="Arial" font-weight="700" font-size="11" fill="#3B3FDB">Today</text>
+<g><rect x="140" y="104" width="270" height="30" rx="6" fill="#f4f6fb"/><rect x="150" y="115" width="110" height="8" rx="4" fill="#b9bdcc"/><rect x="368" y="112" width="34" height="14" rx="7" fill="#D4F36B"/>
+<rect x="140" y="142" width="270" height="30" rx="6" fill="#f4f6fb"/><rect x="150" y="153" width="140" height="8" rx="4" fill="#b9bdcc"/><rect x="368" y="150" width="34" height="14" rx="7" fill="#dfe1fb"/>
+<rect x="140" y="180" width="270" height="30" rx="6" fill="#f4f6fb"/><rect x="150" y="191" width="90" height="8" rx="4" fill="#b9bdcc"/><rect x="368" y="188" width="34" height="14" rx="7" fill="#dfe1fb"/></g>
+<path d="M0 280h480" stroke="#3B3FDB"/></svg>
